@@ -11,15 +11,19 @@ State it in one line before working.
 
 | role | one line | today |
 |---|---|---|
-| `base`/`main` | cheap loop + swarm workhorse | **deepseek 4.1 flash** (speed, price, cache-hit); `mimo-v2.6-flash` if output-heavy |
-| `deep` | plans, architecture, synthesis | **mimo-v2.6-pro** (default) / gpt-6.1-sol (iq/cost) / kimi-k3.1-pro (1M synthesis) |
-| `agent` | hard agentic turns | **gpt-6.1-sol** (iq/cost) / mimo-v2.6-pro / kimi-k3.1-pro |
+| `base`/`main` | cheap loop + swarm workhorse | **deepseek 4.1 flash**: `deepseek-official/deepseek-flash` default; openrouter id at DeepSeek peak; `qwen3.7-flash` if output-heavy |
+| `deep` | plans, architecture, synthesis | **mimo-v2.6-pro** (default) / gpt-6.1-terra (iq/cost) / kimi-k3.1-pro (1M synthesis) |
+| `agent` | hard agentic turns | **gpt-6.1-sol** (first-party 1/5) / mimo-v2.6-pro / kimi-k3.1-pro |
 | `code` | bounded implementation | `base` first, `agent` if dense |
 | `review` | adversarial pass — **never the author's family** | glm-5.3 (or -flash cheap) / mimo-pro / gemini-4-argon (non-Chinese-lab) / kimi-k3.1-pro (high stakes) |
 | `judge` | cheap tie-breaker | glm-5.3-flash, else `base` |
-| `hetero` | swarm diversity slot | rotate glm-5.3-flash, mimo-v2.6-flash, gemini-4-argon |
+| `hetero` | swarm diversity slot | rotate glm-5.3-flash, qwen3.7-flash, gemini-4-argon (+`minimax-m3.1-flash` for a 4th lab) |
 
-Full mapping + cache discipline: `models.md`. Single-agent turns may simply ride the local model
+**A model id has no price — (id, route, quantization) does.** Quote the host you will land on, not the
+catalog floor: on 2026-11-03 `deepseek-v4.1-flash` is 0.035 on its cheapest fp4 host and 0.103 on the
+fp8 host a request actually reaches; `glm-5.3` is 1.40 output on one host and 3.60 on another.
+
+Full mapping, the roster, and cache discipline: `models.md`. Single-agent turns may simply ride the local model
 router (`jevonian/auto`) when mounted — it tiers per turn. **No subscription routes:** tokens come
 from API keys only (`deepseek-official`, `openrouter`); there is no Claude subscription
 route, so `claude` is never a role pick.
