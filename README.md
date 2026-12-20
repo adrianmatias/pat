@@ -61,4 +61,4 @@ vendor/superpowers vendored skill library (pinned 8ca22db, MIT)
 
 ## license
 
-MIT (see [`LICENSE`](LICENSE)). Vendored `vendor/superpowers` is MIT, Copyright (c) 2025 Jesse Vincent.
+MITNC-1.0 (see [`LICENSE`](LICENSE)). Vendored `vendor/superpowers` is MIT, Copyright (c) 2025 Jesse Vincent.
