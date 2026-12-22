@@ -20,6 +20,9 @@ own tools to it.
   shape as `log/mat.md`), topic subsections under `##` below it. Never rewrite, reorder or delete an
   earlier entry. **Persist every reply there**: it is the portability record across harnesses.
 - Hosts get the same two files; `INSTALL.md` carries the block to copy.
+- **Close the round with the model gate.** On DSH: `node bin/dsh-model-set.mjs audit --date <today>`.
+  A FAIL is a finding (an out-of-set dispatch, or a bash call into another LLM harness), not a
+  nuisance: it is the record of whether every model call rooted in the session harness.
 - pat's own `log/` is local and gitignored: the trail names people and machines, so it stays off the
   public history. Create it on first use.
 
@@ -32,9 +35,11 @@ own tools to it.
 
 ## invariants
 
-`PRINCIPLES.md` is the steering layer over every pattern. Two are load-bearing here: **simplicity
-leads** (a pattern is removed as soon as it stops earning its lines), and **root-cause always** (a
-pattern that fails gets fixed or deleted — never a patch on top).
+`PRINCIPLES.md` is the steering layer over every pattern. Three are load-bearing here: **simplicity
+leads** (a pattern is removed as soon as it stops earning its lines), **root-cause always** (a
+pattern that fails gets fixed or deleted — never a patch on top), and **one root per session** (model
+calls go through the session harness's own tools — DSH: `subagent`/`workflow` — never a shell-out to
+another LLM harness; `bin/dsh-model-set.mjs audit` reads that record and fails on an escape).
 
 ## mounting
 

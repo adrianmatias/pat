@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "harness": "dsh",
+  "updated": "2026-11-10",
+  "source": "models.md",
+  "note": "Portable roles live in models.md; this is their DSH projection. Order inside a role is preference. A route is dispatchable in DSH only if it appears here without a status: the harness allow-list is emitted from this file.",
+  "roles": {
+    "base": [
+      {
+        "provider": "deepseek-official",
+        "model": "deepseek-flash",
+        "source": "dsh-llm-deepseek",
+        "use": "main; direct route, cache-friendly, default model"
+      },
+      {
+        "provider": "openrouter",
+        "model": "deepseek/deepseek-v4.1-flash",
+        "use": "fallback while DeepSeek is at peak or down, and the output-heavy lane"
+      }
+    ],
+    "deep": [
+      {
+        "provider": "openrouter",
+        "model": "tencent/hy4-preview",
+        "use": "default; 1M judgement under a fourth lab"
+      },
+      {
+        "provider": "openrouter",
+        "model": "google/gemini-3.8-flash",
+        "use": "when tool use is part of the plan"
+      }
+    ],
+    "agent": [
+      {
+        "provider": "openrouter",
+        "model": "tencent/hy4-preview",
+        "use": "hard multi-step turns"
+      },
+      {
+        "provider": "openrouter",
+        "model": "google/gemini-3.8-flash",
+        "use": "native tool calls"
+      },
+      {
+        "provider": "deepseek-official",
+        "model": "deepseek-flash",
+        "source": "dsh-llm-deepseek",
+        "use": "bounded loops"
+      }
+    ],
+    "code": [
+      {
+        "provider": "deepseek-official",
+        "model": "deepseek-flash",
+        "source": "dsh-llm-deepseek"
+      },
+      {
+        "provider": "openrouter",
+        "model": "tencent/hy4-preview",
+        "use": "dense chunks"
+      }
+    ],
+    "review": [
+      {
+        "provider": "openrouter",
+        "model": "z-ai/glm-5.3-flash",
+        "use": "cheap pass; never the author's family"
+      },
+      {
+        "provider": "openrouter",
+        "model": "google/gemini-3.8-flash",
+        "use": "non-Chinese-lab check, high stakes"
+      },
+      {
+        "provider": "openrouter",
+        "model": "tencent/hy4-preview",
+        "use": "when the cheap reviews disagree"
+      }
+    ],
+    "judge": [
+      {
+        "provider": "openrouter",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      {
+        "provider": "deepseek-official",
+        "model": "deepseek-flash",
+        "source": "dsh-llm-deepseek",
+        "use": "else base"
+      }
+    ],
+    "hetero": [
+      {
+        "provider": "openrouter",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      {
+        "provider": "openrouter",
+        "model": "google/gemini-3.8-flash"
+      },
+      {
+        "provider": "openrouter",
+        "model": "tencent/hy4-preview"
+      },
+      {
+        "provider": "openrouter",
+        "model": "minimax/minimax-m3.1-flash",
+        "use": "fourth lab only",
+        "status": "reserved; not in pi-ai 1.3.0"
+      }
+    ]
+  },
+  "excluded": [
+    {
+      "pattern": "anthropic/claude-*",
+      "reason": "the Claude plan is inactive since 2026-11-06; avoided by decision 2026-11-10"
+    },
+    {
+      "id": "moonshotai/kimi-k3.1-pro",
+      "reason": "avoided by decision 2026-11-10"
+    },
+    {
+      "pattern": "~*-latest",
+      "reason": "redirects to whatever is newest; it cannot be audited against a fixed set"
+    }
+  ]
+}

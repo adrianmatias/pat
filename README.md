@@ -27,6 +27,8 @@ router/choose.mjs  picks the pattern for a task (one Decisions-API call; the rub
 patterns/          portable pattern designs (human-readable, harness-agnostic)
 skills/            executable recipes, SKILL.md format, loaded only when routed
 models.md          model roles → concrete ids (machine-local), cache discipline
+routes/dsh.json    the DSH projection of those roles: provider/model + fallbacks, machine-readable
+bin/dsh-model-set.mjs  check routes, emit the DSH allow-list, audit the dispatch record
 PRINCIPLES.md      the invariants every pattern obeys (distilled from practice)
 AGENTS.md          agent entry contract (keep as the only standing context)
 vendor/superpowers vendored skill library (pinned 8ca22db, MIT)
@@ -61,4 +63,4 @@ vendor/superpowers vendored skill library (pinned 8ca22db, MIT)
 
 ## license
 
-MITNC-1.0 (see [`LICENSE`](LICENSE)). Vendored `vendor/superpowers` is MIT, Copyright (c) 2025 Jesse Vincent.
+MIT (see [`LICENSE`](LICENSE)). Vendored `vendor/superpowers` is MIT, Copyright (c) 2025 Jesse Vincent.

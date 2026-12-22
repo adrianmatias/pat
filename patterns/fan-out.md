@@ -15,8 +15,9 @@ reports into the durable knowledge layer itself:
    *never paste raw reports into durable notes*. Compile, don't RAG.
 
 **Rules.**
-- **Cite or omit:** every claim a user could act on carries source + date; fluency without a cite
-  is a bug. A number typed into prose is a bug even when it is right — *compute, don't compose*.
+- **Cite or omit:** a claim a user could act on carries source + date; fluency without a cite is
+  a bug. A number typed into prose is a bug even when it is right (*compute, don't compose*);
+  verification governs accuracy, never volume, and the genre sets the form.
 - Raw reports are disposable; the compiled digest is the artifact — an immutable source layer, a
   compiled digest on top of it, and chronological logs beside both.
 - **Keep the absorb path always:** if the delegation route fails silently, absorb the scope inline

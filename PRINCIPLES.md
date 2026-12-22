@@ -38,8 +38,12 @@ protect it, then the code rules. Patterns may specialize these but never contrad
 - **A gate is only a gate once it has been seen to fail.** Plant a defect, watch the gate go red
   (`--prove`), or admit it is decoration.
 - **Compute, don't compose.** A quantified claim enters work through a tool that recomputes it; a
-  number typed into prose is a bug even when it is right. **Cite or omit:** source + date for
-  anything a user could act on.
+  number typed into prose is a bug even when it is right: the tool computes it, or it is omitted.
+- **Cite or omit; verify before writing, write by genre.** A claim a reader could act on carries
+  its source and date; verification governs accuracy, never volume, and checking a count does not
+  oblige printing it. The genre sets the form: essays lead with the insight and sources at the
+  end, architecture maps with the idea and empirical results, field maps with headline figures
+  and evidence labels.
 - **Human attention is the bottleneck** — decisions and kills over options; at most 3 human gates,
   only for facts only the human holds.
 - **Keep the absorb path.** A failing delegation route is absorbed inline and the work continues.
